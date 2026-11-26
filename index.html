@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 60 - Citas Aleatorias</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        .cita-box {
+            max-width: 460px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 14px;
+            background-color: #f9fafb;
+        }
+        #textoCita { font-size: 18px; font-style: italic; }
+        #autorCita { font-weight: bold; margin-top: 8px; }
+        button { padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Generador de Citas Aleatorias</h1>
+    <div class="cita-box">
+        <p id="textoCita"></p>
+        <p id="autorCita"></p>
+    </div>
+    <button id="btnNuevaCita">Nueva Cita</button>
+
+    <script>
+        const citas = [
+            { texto: "La simplicidad es la máxima sofisticación.", autor: "Leonardo da Vinci" },
+            { texto: "El primer paso es establecer que algo es posible.", autor: "Elon Musk" },
+            { texto: "Hazlo simple, pero significativo.", autor: "Don Draper" },
+            { texto: "La constancia vence lo que la dicha no alcanza.", autor: "Popular" }
+        ];
+
+        let citaActual = citas[0];
+        const textoCitaEl = document.getElementById("textoCita");
+        const autorCitaEl = document.getElementById("autorCita");
+        const btnNuevaCita = document.getElementById("btnNuevaCita");
+
+        function mostrarCita() {
+            textoCitaEl.textContent = `"${citaActual.texto}"`;
+            autorCitaEl.textContent = `— ${citaActual.autor}`;
+        }
+
+        btnNuevaCita.addEventListener("click", () => {
+            const indiceAleatorio = Math.floor(Math.random() * citas.length);
+            citaActual = citas[indiceAleatorio];
+            mostrarCita();
+        });
+
+        mostrarCita();
+    </script>
+</body>
+</html>
